@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>វិក្កយបត្រ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+          crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Khmer OS Battambang', Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .receipt {
+      background: white;
+      border: 2px solid #004aad;
+      padding: 25px 30px;
+      width: 600px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #004aad;
+      margin-bottom: 8px;
+    }
+
+    .contact {
+      font-size: 14px;
+      color: #004aad;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    label {
+      display: inline-block;
+      width: 100px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 60%;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    th, td {
+      border: 1px solid #004aad;
+      padding: 6px;
+    }
+
+    th {
+      background-color: #e9f1ff;
+      color: #004aad;
+    }
+
+    .footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 8px 20px;
+      background-color: #004aad;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background-color: #00307a;
+    }
+
+    .ran {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 20px;
+      color: #555;
+    }
+
+    /* Print-friendly styling */
+    @media print {
+      button {
+        display: none;
+      }
+
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .receipt {
+        border: none;
+        box-shadow: none;
+        width: 100%;
+      }
+
+      input {
+        border: none;
+        background: none;
+        font-size: inherit;
+        width: auto;
+        padding: 0;
+      }
+
+      .ran {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="receipt">
+    <h2>វិក្កយបត្រ ឬបង្កាន់ដៃ</h2>
+
+    <div class="contact">
+      <i class="fa-solid fa-phone"></i> 0976498039<br>
+      <i class="fa-brands fa-telegram"></i> Telegram: <a href="https://t.me/dolsaran" target="_blank">https://t.me/dolsaran</a>
+    </div>
+
+    <div class="form-group">
+      <label>លេខបន្ទាប់:</label>
+      <input type="text" id="receiptNumber" placeholder="001">
+    </div>
+
+    <div class="form-group">
+      <label>ថ្ងៃខែឆ្នាំ:</label>
+      <input type="date" id="receiptDate">
+    </div>
+
+    <table>
+      <tr>
+        <th></th>
+        <th>អំណានចាស់</th>
+        <th>អំណានថ្មី</th>
+        <th>ចំនួន</th>
+        <th>តម្លៃរាយ</th>
+        <th>តម្លៃសរុប</th>
+      </tr>
+      <tr>
+        <td style="color: #004aad;">ទឹក</td>
+        <td><input type="text" id="oldWater" placeholder="បញ្ចូល"></td>
+        <td><input type="text" id="waterNew" placeholder="បញ្ចូល"></td>
+        <td><input type="text" id="water" placeholder="សរុប" style="width:60px;"></td>
+        <td><input type="text" placeholder="1500៛" style="width:80px;"></td>
+        <td><input type="text" id="totalWaterKHR" style="width:80px;"></td>
+      </tr>
+      <tr>
+        <td style="color: #004aad;">ភ្លើង</td>
+        <td><input type="text" id="oldFire" placeholder="បញ្ចូល"></td>
+        <td><input type="text" id="newFire" placeholder="បញ្ចូល"></td>
+        <td><input type="text" id="fire" placeholder="សរុប" style="width:60px;"></td>
+        <td><input type="text" placeholder="1500៛" style="width:80px;"></td>
+        <td><input type="text" id="totalFireKHR" style="width:80px;"></td>
+      </tr>
+      <tr>
+        <td style="color: #004aad;">បន្ទប់</td>
+        <td></td>
+        <td><input type="text" id="room" placeholder="បញ្ចូល"></td>
+        <td><input type="text" id="totalRoom" placeholder="សរុប" style="width:60px;"></td>
+        <td><input type="text" placeholder="70$" style="width:80px;"></td>
+        <td><input type="text" id="roomToalKHR" style="width:80px;"></td>
+      </tr>
+    </table>
+
+    <div class="footer">
+      <div>
+        ថ្ងៃទី <input type="text" style="width:50px;"> ខែ <input type="text" style="width:50px;"> ឆ្នាំ <input type="text" style="width:60px;">
+      </div>
+      <div>តម្លៃសរុប៖ <input type="text" id="TotalPrice" style="width:150px;"></div>
+    </div>
+
+    <div class="signature">
+      <p>ហត្ថលេខា _______________________</p>
+    </div>
+
+    <button onclick="calculate()">គណនា</button>
+    <button onclick="window.print()">បោះពុម្ព / Print PDF</button>
+
+    <div class="ran">Created by Mr. Dol Saran</div>
+  </div>
+
+  <script>
+    function calculate() {
+      let oldWater = Number(document.getElementById('oldWater').value);
+      let waterNew = Number(document.getElementById('waterNew').value);
+      let oldFire = Number(document.getElementById('oldFire').value);
+      let newFire = Number(document.getElementById('newFire').value);
+      let room = Number(document.getElementById('room').value);
+      
+      // Calculate usage
+      let water = waterNew - oldWater;
+      let fire = newFire - oldFire;
+      let totalRoom = room;
+      
+      document.getElementById('water').value = water;
+      document.getElementById('fire').value = fire;
+      document.getElementById('totalRoom').value = totalRoom;
+
+      // Exchange rate: 1 USD = 4000 KHR
+      let exchangeRate = 4000;
+
+      // Calculate USD totals
+      let totalWaterUSD = (waterNew - oldWater) * 0.5;
+      let totalFireUSD = (newFire - oldFire) * 0.375;
+      let roomToalUSD = totalRoom;
+
+      // Convert to KHR
+      let totalWaterKHR = totalWaterUSD * exchangeRate;
+      let totalFireKHR = totalFireUSD * exchangeRate;
+      let roomToalKHR = roomToalUSD * exchangeRate;
+
+      // Total
+      let ToalPrice = totalWaterKHR + totalFireKHR + roomToalKHR;
+
+      // Display results
+      document.getElementById('totalWaterKHR').value = totalWaterKHR.toLocaleString('en-US') + ' ៛';
+      document.getElementById('totalFireKHR').value = totalFireKHR.toLocaleString('en-US') + ' ៛';
+      document.getElementById('roomToalKHR').value = roomToalKHR.toLocaleString('en-US') + ' ៛';
+      document.getElementById('TotalPrice').value = ToalPrice.toLocaleString('en-US') + ' ៛';
+    }
+  </script>
+</body>
+</html>
